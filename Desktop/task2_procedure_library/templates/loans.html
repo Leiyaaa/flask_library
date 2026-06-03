@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Видачі{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Видачі книг</h1>
+        <p>Записи створюються функцією PostgreSQL <code>issue_book</code>.</p>
+    </div>
+</section>
+<table>
+    <thead><tr><th>ID</th><th>Книга</th><th>Читач</th><th>Email</th><th>Дата</th></tr></thead>
+    <tbody>
+        {% for loan in loans %}
+            <tr>
+                <td>#{{ loan.id }}</td>
+                <td>{{ loan.book.title }}</td>
+                <td>{{ loan.reader_name }}</td>
+                <td>{{ loan.reader_email }}</td>
+                <td>{{ loan.loaned_at.strftime("%d.%m.%Y %H:%M") }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Видач поки немає.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

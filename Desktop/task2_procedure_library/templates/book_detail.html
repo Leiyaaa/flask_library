@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<article class="panel">
+    <div class="page-head">
+        <div>
+            <p class="muted">{{ book.author.full_name }}</p>
+            <h1>{{ book.title }}</h1>
+        </div>
+        <div class="actions">
+            <a class="button primary" href="{{ url_for('issue', book_id=book.id) }}">Видати</a>
+            <a class="button" href="{{ url_for('book_edit', book_id=book.id) }}">Редагувати</a>
+            <form method="post" action="{{ url_for('book_delete', book_id=book.id) }}">
+                <button class="button danger" type="submit">Видалити</button>
+            </form>
+        </div>
+    </div>
+    <dl class="details">
+        <div><dt>Жанр</dt><dd>{{ book.genre or "Не вказано" }}</dd></div>
+        <div><dt>Рік</dt><dd>{{ book.year_published or "Не вказано" }}</dd></div>
+        <div><dt>Примірники</dt><dd>{{ book.copies_available }}/{{ book.copies_total }}</dd></div>
+        <div><dt>Оновлено</dt><dd>{{ book.updated_at.strftime("%d.%m.%Y %H:%M:%S") }}</dd></div>
+    </dl>
+</article>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Новий автор{% endblock %}
+{% block content %}
+<section class="panel narrow">
+    <h1>Новий автор</h1>
+    <form method="post" class="form">
+        <label>ПІБ автора
+            <input name="full_name" required>
+        </label>
+        <label>Країна
+            <input name="country">
+        </label>
+        <button class="button primary" type="submit">Зберегти</button>
+    </form>
+</section>
+{% endblock %}

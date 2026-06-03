@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ "Редагування книги" if book else "Нова книга" }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+    <h1>{{ "Редагування книги" if book else "Нова книга" }}</h1>
+    <form method="post" class="form">
+        <label>Назва
+            <input name="title" required value="{{ book.title if book else '' }}">
+        </label>
+        <label>Автор
+            <select name="author_id" required>
+                {% for author in authors %}
+                    <option value="{{ author.id }}" {% if book and book.author_id == author.id %}selected{% endif %}>{{ author.full_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <div class="two">
+            <label>Жанр
+                <input name="genre" value="{{ book.genre if book else '' }}">
+            </label>
+            <label>Рік
+                <input type="number" name="year_published" value="{{ book.year_published if book and book.year_published else '' }}">
+            </label>
+        </div>
+        <div class="two">
+            <label>Усього примірників
+                <input type="number" name="copies_total" min="0" required value="{{ book.copies_total if book else '1' }}">
+            </label>
+            <label>Доступно
+                <input type="number" name="copies_available" min="0" required value="{{ book.copies_available if book else '1' }}">
+            </label>
+        </div>
+        <button class="button primary" type="submit">Зберегти</button>
+    </form>
+</section>
+{% endblock %}

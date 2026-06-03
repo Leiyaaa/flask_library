@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Видати книгу{% endblock %}
+{% block content %}
+<section class="panel narrow">
+    <p class="muted">{{ book.author.full_name }}</p>
+    <h1>Видати: {{ book.title }}</h1>
+    <p>Доступно примірників: <strong>{{ book.copies_available }}</strong></p>
+    <form method="post" class="form">
+        <label>Ім'я читача
+            <input name="reader_name" required>
+        </label>
+        <label>Email читача
+            <input type="email" name="reader_email" required>
+        </label>
+        <button class="button primary" type="submit">Видати через PostgreSQL-функцію</button>
+    </form>
+</section>
+{% endblock %}

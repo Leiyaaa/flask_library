@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Книги{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Книжковий фонд</h1>
+        <p>Облік книг, авторів і доступних примірників.</p>
+    </div>
+</section>
+<div class="grid">
+    {% for book in books %}
+        <article class="card">
+            <p class="muted">{{ book.author.full_name }}</p>
+            <h2><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></h2>
+            <p>{{ book.genre or "Жанр не вказано" }}{% if book.year_published %}, {{ book.year_published }}{% endif %}</p>
+            <div class="meta">
+                <span>Доступно: {{ book.copies_available }}/{{ book.copies_total }}</span>
+                <a href="{{ url_for('issue', book_id=book.id) }}">Видати</a>
+            </div>
+        </article>
+    {% else %}
+        <p>Книг поки немає.</p>
+    {% endfor %}
+</div>
+{% endblock %}
